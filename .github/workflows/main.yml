@@ -12,12 +12,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Inspect repo layout
+        run: ls -la && ls -la عام 2>/dev/null || true
       - name: Build Debug APK
         run: |
+          cd عام
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: NoorAlMuslim-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: عام/**/build/outputs/apk/debug/*.apk
